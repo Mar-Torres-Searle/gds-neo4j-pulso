@@ -1,0 +1,13 @@
+id,name,category
+P-FRUTA,Fruta,alimentacion
+P-ACEITE,Aceite,alimentacion
+P-LACTEOS,Lácteos,frio
+P-CONGEL,Congelados,frio
+P-MEDIC,Medicamentos,farmacia
+P-VACUNAS,Vacunas,frio
+P-CEMENTO,Cemento,construccion
+P-ACERO,Acero,construccion
+P-PIEZAS,Piezas de motor,automocion
+P-NEUMAT,Neumáticos,automocion
+P-MOVILES,Móviles,electronica
+P-PORTAT,Portátiles,electronica

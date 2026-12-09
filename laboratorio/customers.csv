@@ -1,0 +1,23 @@
+id,name,city,sector,window_end
+C01,Súper Norte,BIO,supermercado,12:30
+C02,Súper Levante,VLC,supermercado,19:00
+C03,Mercado Sur,AGP,supermercado,11:00
+C04,Ultramarinos Centro,MAD,supermercado,19:00
+C05,Súper Galicia,LCG,supermercado,12:00
+C06,Farmacia Ebro,ZAZ,farmacia,19:00
+C07,Farmacia Mar,ALC,farmacia,09:00
+C08,Hospital Meseta,VLL,farmacia,10:00
+C09,Botica Andaluza,SVQ,farmacia,19:00
+C10,Obras Cantábrico,SDR,obra,14:00
+C11,Construcciones Turia,VLC,obra,19:00
+C12,Áridos del Sur,GRX,obra,10:00
+C13,Estructuras Rioja,LGR,obra,19:00
+C14,Taller Bierzo,LEN,taller,11:00
+C15,Motor Vigo,VGO,taller,14:00
+C16,Recambios Navarra,PNA,taller,11:00
+C17,Neumáticos Mancha,ABC,taller,19:00
+C18,Electro Diagonal,BCN,tienda,19:00
+C19,Digital Murcia,MUR,tienda,10:30
+C20,Tecno Gijón,GIJ,tienda,19:00
+C21,Bazar Córdoba,ODB,tienda,08:00
+C22,Gourmet Jerez,XRY,supermercado,08:00

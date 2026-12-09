@@ -1,0 +1,41 @@
+# Laboratorio de la charla de Graph Data Science: Neo4j Community + GDS en tu
+# ordenador, sin conexión a internet.
+#
+# Antes de la clase, con red (una sola vez):
+#   ./preparar.sh          (Windows: .\preparar.ps1)
+#   descarga la imagen de Neo4j y el plugin de GDS en ./plugins
+# En la clase, sin red:
+#   docker compose up -d
+#   Neo4j Browser en http://localhost:7474  usuario neo4j, contraseña laboratorio
+#
+# Versiones fijas: Neo4j 5.26 (LTS) va con GDS 2.13 en la tabla oficial de
+# compatibilidad, y la 5.26.34 con la 2.13.15 en el índice de versiones de GDS.
+# El plugin está en ./plugins: el contenedor no descarga nada al arrancar
+# (NEO4J_PLUGINS lo descargaría y sin red fallaría).
+name: gds-lab
+
+services:
+  neo4j:
+    image: neo4j:5.26.34-community
+    pull_policy: missing
+    environment:
+      # contraseña del laboratorio: la base sólo se abre en tu ordenador (127.0.0.1)
+      # y guarda el dataset educativo de la charla
+      NEO4J_AUTH: neo4j/laboratorio
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 256m
+      NEO4J_dbms_security_procedures_unrestricted: gds.*
+      NEO4J_dbms_security_procedures_allowlist: gds.*
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      # si ese puerto está ocupado: NEO4J_HTTP_PORT=7475 NEO4J_BOLT_PORT=7688 en un fichero .env
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - data:/data
+      - ./plugins:/plugins:ro
+      - ./:/materiales:ro
+    mem_limit: 2g
+
+volumes:
+  data:

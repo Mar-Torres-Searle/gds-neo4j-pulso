@@ -1,0 +1,62 @@
+# Neo4j Community + Graph Data Science para el servidor de la charla (VPS, Azure
+# o AWS). Para el laboratorio en vuestro ordenador está docker-compose.yml.
+# Instancia dedicada: su propio contenedor, red y volumen; no toca otros servicios.
+#   ./preparar.sh               (imagen y plugin de GDS en ./plugins)
+#   cp .env.example .env        (y pon una contraseña larga)
+#   docker compose -f docker-compose.servidor.yml up -d
+#   docker compose -f docker-compose.servidor.yml exec neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" -f /seed/init.cypher
+#   docker compose -f docker-compose.servidor.yml exec neo4j cypher-shell -u neo4j -p "$NEO4J_PASSWORD" -f /seed/projections.cypher
+name: gds-talk
+
+services:
+  neo4j:
+    # Neo4j 5.26 (LTS) + GDS 2.13.15 desde ./plugins: no descarga nada al arrancar.
+    image: neo4j:5.26.34-community
+    pull_policy: missing
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?pon NEO4J_PASSWORD en .env}
+      # dataset pequeño: con 1 GB de heap sobra; el contenedor no pasa de 2 GB
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1g
+      NEO4J_server_memory_pagecache_size: 256m
+      NEO4J_dbms_security_procedures_unrestricted: gds.*
+      NEO4J_dbms_security_procedures_allowlist: gds.*
+      # tras cargar el dataset, ponla en sólo lectura (ver README, paso 5)
+      NEO4J_server_databases_read__only: ${NEO4J_READ_ONLY_DBS:-}
+      # límites de seguridad para cualquier consulta
+      NEO4J_db_transaction_timeout: 10s
+      NEO4J_db_memory_transaction_total_max: 512m
+    ports:
+      # sólo en la máquina: fuera se llega por el proxy con TLS
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"
+    volumes:
+      - data:/data
+      - ./plugins:/plugins:ro
+      - ./:/seed:ro
+    mem_limit: 2g
+    cpus: 1.5
+    networks: [gds]
+
+  # Proxy opcional con TLS automático. Si el VPS ya tiene un proxy en 80/443,
+  # no lo arranques: copia la regla del Caddyfile a ese proxy.
+  caddy:
+    profiles: [proxy]
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      # sólo hace falta con el perfil "proxy": pon GDS_DOMAIN en .env antes de arrancarlo
+      GDS_DOMAIN: ${GDS_DOMAIN:-}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    networks: [gds]
+
+volumes:
+  data:
+  caddy:
+
+networks:
+  gds:

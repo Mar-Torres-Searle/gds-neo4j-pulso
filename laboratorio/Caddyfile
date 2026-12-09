@@ -1,0 +1,15 @@
+# Sólo se publica la Query API HTTP de la base "neo4j". Ni el navegador de Neo4j,
+# ni Bolt, ni otras bases. El Worker de Cloudflare es el único cliente.
+{$GDS_DOMAIN} {
+	@query {
+		method POST
+		path /db/neo4j/query/v2
+	}
+	handle @query {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy neo4j:7474
+	}
+	respond 404
+}
