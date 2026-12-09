@@ -6,7 +6,7 @@ Material de la charla «Lo que un grafo sabe de tus camiones» (Proyectos de Ing
 
 ```
 .
-├── diapositivas/     PDF de la presentación y copia en JSON
+├── diapositivas/     PDF de la presentación
 ├── laboratorio/      Neo4j 5.26 Community + GDS 2.13, con el dataset de TransRuta
 └── docs/adr/         0001 · Base de grafos para Pulso (comparación de alternativas)
 ```
